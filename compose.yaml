@@ -1,0 +1,12 @@
+services:
+  grafana-lgtm:
+    image: 'grafana/otel-lgtm:latest'
+    ports:
+      # Grafana web UI accessible on http://localhost:3000
+      - '3000:3000'
+
+      # OpenTelemetry gRPC receiver port - used to receive telemetry data sent via gRPC protocol
+      - '4317:4317'
+
+      # OpenTelemetry HTTP receiver port - used to receive telemetry data sent via HTTP protocol
+      - '4318:4318'
