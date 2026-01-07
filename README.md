@@ -354,3 +354,6 @@ class TraceIdFilter extends OncePerRequestFilter {
 - [Spring Boot Tracing Documentation](https://docs.spring.io/spring-boot/reference/actuator/tracing.html)
 - [OpenTelemetry Documentation](https://opentelemetry.io/docs/)
 - [Micrometer Tracing](https://micrometer.io/docs/tracing)
+
+- [YouTube](https://www.youtube.com/watch?v=6_Y41z7OIv8)
+- [NoteBook](https://notebooklm.google.com/notebook/90ccd0df-399d-4404-ae67-f3e1bd665278)
