@@ -67,6 +67,19 @@ The LGTM stack is Grafana Labs' open-source observability stack. The acronym sta
 - Tempo — for traces (distributed tracing backend)
 - Mimir — for metrics (long-term storage for Prometheus metrics)
 
+### How it works without a separate Prometheus?
+
+* The **LGTM all-in-one container** includes an **OpenTelemetry Collector** inside.
+* This collector can **receive metrics via OTLP (OpenTelemetry Protocol)** on ports 4317 (gRPC) and 4318 (HTTP).
+* Metrics sent in OTLP format can be ingested directly into **Mimir**, bypassing the need for standalone Prometheus scraping inside your environment.
+* This means **OpenTelemetry Collector acts as the scraper or receiver** for metrics, logs, and traces.
+* The container bundles Loki (logs), Tempo (traces), Mimir (metrics storage), and Grafana, all connected internally.
+
+### So:
+
+* You don’t need a separate Prometheus in this setup because OpenTelemetry Collector replaces it as the metrics receiver.
+
+
 ## Dependencies
 
 The key dependency is the new OpenTelemetry starter:
